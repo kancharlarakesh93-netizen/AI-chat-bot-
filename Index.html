@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My AI Chatbot</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #eef2ff;
+      text-align: center;
+      padding: 20px;
+    }
+    .chat {
+      background: white;
+      max-width: 400px;
+      margin: auto;
+      padding: 20px;
+      border-radius: 15px;
+    }
+    #messages {
+      height: 300px;
+      overflow-y: auto;
+      text-align: left;
+      border: 1px solid #ddd;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+    input {
+      padding: 12px;
+      width: 65%;
+    }
+    button {
+      padding: 12px;
+      background: blue;
+      color: white;
+      border: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="chat">
+    <h2>🤖 My AI Chatbot</h2>
+    <div id="messages">
+      <p><b>Bot:</b> Hello! How can I help you?</p>
+    </div>
+
+    <input id="userInput" placeholder="Type your message">
+    <button onclick="sendMessage()">Send</button>
+  </div>
+
+  <script>
+    function sendMessage() {
+      let input = document.getElementById("userInput");
+      let message = input.value;
+
+      if (message.trim() === "") return;
+
+      let box = document.getElementById("messages");
+      box.innerHTML += "<p><b>You:</b> " + message + "</p>";
+
+      let reply = "Nice to meet you!";
+
+      if (message.toLowerCase().includes("hello")) {
+        reply = "Hello! How are you?";
+      } else if (message.toLowerCase().includes("name")) {
+        reply = "I am your AI Chatbot!";
+      } else if (message.toLowerCase().includes("help")) {
+        reply = "Sure! I am here to help you.";
+      }
+
+      box.innerHTML += "<p><b>Bot:</b> " + reply + "</p>";
+      input.value = "";
+      box.scrollTop = box.scrollHeight;
+    }
+  </script>
+
+</body>
+</html>
